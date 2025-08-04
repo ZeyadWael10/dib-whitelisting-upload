@@ -31,7 +31,7 @@ export class WhitelistingUploadComponent implements OnInit {
     }
   };
   showConfirm = false;
-  viewMode= false;
+  viewMode= true;
   fileDetails: { original: File, name: string, description?: string }[] = [];
   confirmedFiles: FileList | null = null;
 
@@ -40,15 +40,22 @@ export class WhitelistingUploadComponent implements OnInit {
     this.controlApi.page.onChange((change) => {
       if (change.type === 'mode') {
         this.ngZone.run(() => {
-          this.viewMode = change.value.new === 'view';
+          console.log("change value",change.value.new );
+          if (change.value.new === "view") {
+            this.viewMode = true;
+          } else {
+            this.viewMode = false;    
+          }
+          // this.viewMode = change.value.new === 'view';
           console.log('Updated viewMode:', this.viewMode);
         });
       }
     });
-
+    
 
 
   }
+
 
 
   confirmUpload(files: FileList | null): void {
